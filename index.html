@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Knights Shop</title>
+  <link rel="stylesheet" href="shopv.css" />
+</head>
+<body>
+  <div class="start-screen" id="startScreen">
+    <div class="start-card">
+      <p class="start-kicker pixel">Byterium Campaign</p>
+      <h2 class="pixel">The Knights Shop</h2>
+      <p class="start-copy">Build your guild, chase relics, manage your wallet, and survive the roads of the realm.</p>
+
+      <div class="start-stats">
+        <div>
+          <span>Starting wallet</span>
+          <strong>420 B</strong>
+        </div>
+        <div>
+          <span>Passive income</span>
+          <strong>1 / 2s</strong>
+        </div>
+        <div>
+          <span>Difficulty</span>
+          <strong>Hard</strong>
+        </div>
+      </div>
+
+      <button type="button" class="start-btn pixel" id="startGameBtn">Start Journey</button>
+    </div>
+  </div>
+
+  <div class="shop" id="shopRoot">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark pixel">⚔</div>
+        <div>
+          <h1 class="pixel">Knight&apos;s Shop</h1>
+          <span class="subtitle pixel">Byterium Forge</span>
+        </div>
+      </div>
+
+      <div class="wallet pixel" aria-live="polite">
+        <span class="coin" aria-hidden="true"></span>
+        <span id="walletAmount">420</span>
+        <span>Byterium</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel catalog-panel">
+        <div class="panel-heading">
+          <h2 class="panel-title pixel">Forged Goods</h2>
+          <div class="catalog-actions">
+            <span class="tag pixel" id="stockCount">10 shown</span>
+            <button type="button" class="tab-btn active pixel" data-view="shop">Shop</button>
+            <button type="button" class="tab-btn pixel" data-view="inventory">Inventory</button>
+            <button type="button" class="reroll-btn pixel" id="rerollBtn">Reroll</button>
+          </div>
+        </div>
+
+        <div class="catalog-viewport active" id="shopView">
+          <div class="catalog" id="catalog"></div>
+        </div>
+
+        <div class="catalog-viewport" id="inventoryView">
+          <div class="inventory-header">
+            <span class="pixel">Owned goods</span>
+            <strong id="inventoryCount">0</strong>
+          </div>
+          <div class="inventory-list" id="inventoryList"></div>
+        </div>
+      </section>
+
+      <aside class="panel sidebar-panel">
+        <div class="panel-heading">
+          <h2 class="panel-title pixel">Cart</h2>
+          <span class="tag pixel" id="cartCount">0 items</span>
+        </div>
+
+        <div class="cart-panel">
+          <div class="pixel-report">
+            <div class="report-header pixel">Team power</div>
+            <div class="team-power-row">
+              <span class="team-power-label">Total</span>
+              <strong id="teamPowerValue">0</strong>
+            </div>
+
+            <div class="power-bars" aria-label="Team power stats">
+              <div class="power-row">
+                <span>ATK</span>
+                <div class="bar-track"><i id="atkBar" style="--level: 0%"></i></div>
+                <strong id="atkStat">0</strong>
+              </div>
+              <div class="power-row">
+                <span>DEF</span>
+                <div class="bar-track"><i id="defBar" style="--level: 0%"></i></div>
+                <strong id="defStat">0</strong>
+              </div>
+              <div class="power-row">
+                <span>MAG</span>
+                <div class="bar-track"><i id="magBar" style="--level: 0%"></i></div>
+                <strong id="magStat">0</strong>
+              </div>
+              <div class="power-row">
+                <span>SPD</span>
+                <div class="bar-track"><i id="spdBar" style="--level: 0%"></i></div>
+                <strong id="spdStat">0</strong>
+              </div>
+              <div class="power-row">
+                <span>HP</span>
+                <div class="bar-track"><i id="hpBar" style="--level: 0%"></i></div>
+                <strong id="hpStat">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="cartItems" class="cart-items" aria-live="polite">
+            <div class="empty-cart">Your cart is empty, knight.</div>
+          </div>
+
+          <div class="coupon-box">
+            <div class="coupon-row">
+              <input id="couponInput" type="text" placeholder="ENTER CODE" maxlength="20" />
+              <button type="button" class="check-btn" id="applyCoupon">Redeem</button>
+            </div>
+            <p id="couponStatus" class="coupon-status">Redeem a secret guild code.</p>
+          </div>
+
+          <div class="totals">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <strong id="subtotal">0 B</strong>
+            </div>
+            <div class="total-line bonus-line">
+              <span>Coupon bonus</span>
+              <strong id="couponBonus">0 B</strong>
+            </div>
+            <div class="total-line total-row">
+              <span>Total</span>
+              <strong id="total">0 B</strong>
+            </div>
+          </div>
+
+          <button type="button" class="checkout-btn pixel" id="checkoutBtn">Checkout</button>
+
+          <div class="wizard-box">
+            <div class="wizard-head" aria-hidden="true">🧙</div>
+            <div class="wizard-text">
+              <h3>Merlin-Byte</h3>
+              <p>The ledger is enchanted. Your next reward waits here.</p>
+            </div>
+          </div>
+
+          <div class="income-box">
+            <div class="report-header pixel">Passive coinflow</div>
+            <div class="income-row">
+              <span>Income</span>
+              <strong id="passiveIncomeValue">1 / 2s</strong>
+            </div>
+          </div>
+
+          <div class="enemy-box">
+            <div class="report-header pixel">Roadside clash</div>
+            <div class="enemy-headline">
+              <span>Dice roll</span>
+              <strong id="enemyDice">--</strong>
+            </div>
+            <div class="enemy-metrics">
+              <div>
+                <small>Enemy</small>
+                <strong id="enemyPower">0</strong>
+              </div>
+              <div>
+                <small>Team</small>
+                <strong id="teamPowerEnemy">0</strong>
+              </div>
+            </div>
+            <button type="button" class="battle-btn pixel" id="battleBtn">Roll encounter</button>
+            <p id="battleResult" class="battle-result">No battle yet.</p>
+          </div>
+
+          <div class="achievement-header">
+            <div class="report-header pixel">Achievements</div>
+            <button type="button" class="toggle-achievements pixel" id="toggleAchievements" aria-label="Hide achievements">Hide</button>
+          </div>
+
+          <div class="achievement-box" id="achievementBox">
+            <div id="achievementList" class="achievement-list"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="maker-mark">Made by PM</div>
+  </div>
+
+  <script src="shopcntrl.js"></script>
+</body>
+</html>
