@@ -1,72 +1,252 @@
+.encyclopedia-viewport {
+  padding: 14px;
+}
+
+.encyclopedia-book,
+.encyclopedia-book * {
+  font-family: "Trebuchet MS", "Verdana", sans-serif;
+  text-shadow: none;
+}
+
+.encyclopedia-book {
+  padding: 12px;
+  border: 5px solid #27170e;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #76502b, #382316 70%);
+  box-shadow: inset 0 0 0 2px rgba(255, 214, 139, 0.35), 0 8px 0 #170f0b;
+}
+
+.encyclopedia-pages {
+  position: relative;
+  padding: 24px clamp(16px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid #b89a5c;
+  background:
+    linear-gradient(90deg, rgba(117, 78, 35, 0.12), transparent 7%, transparent 93%, rgba(117, 78, 35, 0.12)),
+    repeating-linear-gradient(0deg, #f3e7c7 0, #f3e7c7 29px, #ecdfbd 30px);
+  color: #382a1b;
+  box-shadow: inset 0 0 24px rgba(117, 78, 35, 0.12);
+}
+
 .encyclopedia-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 18px 12px;
-  color: var(--gold);
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0 0 18px;
+  border-bottom: 2px solid rgba(117, 78, 35, 0.35);
 }
 
-.encyclopedia-heading p {
-  margin: 6px 0 0;
-  color: rgba(244, 241, 255, 0.72);
-  font-size: 0.78rem;
-  line-height: 1.4;
+.book-kicker {
+  display: block;
+  color: #89602b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.book-title {
+  margin: 4px 0 8px;
+  color: #392513;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.encyclopedia-heading p,
+.entries-heading p {
+  max-width: 62ch;
+  margin: 0;
+  color: #665239;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .encyclopedia-progress {
   flex: 0 0 auto;
-  padding: 7px 10px;
-  border: 2px solid rgba(114, 241, 255, 0.45);
-  background: rgba(114, 241, 255, 0.08);
-  color: var(--cyan);
-  font-size: 0.78rem;
+  padding: 8px 11px;
+  border: 1px solid #9a743c;
+  border-radius: 3px;
+  background: #e4d3a9;
+  color: #503817;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.campaign-chronicle {
+  padding: 18px 0 20px;
+  border-bottom: 2px solid rgba(117, 78, 35, 0.35);
+}
+
+.chronicle-heading {
+  margin-bottom: 10px;
+}
+
+.chronicle-heading h3,
+.entries-heading h3 {
+  margin: 3px 0 0;
+  color: #392513;
+  font-size: 1.2rem;
+}
+
+.chronicle-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chronicle-chapters article {
+  padding-left: 12px;
+  border-left: 2px solid rgba(154, 116, 60, 0.5);
+}
+
+.chronicle-chapters h4 {
+  margin: 0 0 6px;
+  color: #70491e;
+  font-size: 0.92rem;
+}
+
+.chronicle-chapters p {
+  margin: 0;
+  color: #51412d;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.entries-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 18px 0 10px;
+}
+
+.entries-heading p {
+  max-width: 38ch;
+  text-align: right;
+  font-size: 0.8rem;
 }
 
 .encyclopedia-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
-  padding: 0 18px 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  padding: 4px 0 6px;
 }
 
 .encyclopedia-entry {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: start;
   gap: 10px;
   min-width: 0;
-  padding: 10px;
-  border: 3px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.045);
+  padding: 10px 8px;
+  border-top: 1px solid rgba(117, 78, 35, 0.25);
+  border-bottom: 1px solid rgba(117, 78, 35, 0.12);
+  border-left: 3px solid rgba(117, 78, 35, 0.4);
+  background: rgba(255, 255, 255, 0.22);
+  color: #382a1b;
 }
 
 .encyclopedia-entry.discovered {
-  border-color: rgba(142, 240, 131, 0.42);
-  background: rgba(142, 240, 131, 0.07);
+  border-left-color: #9a6b27;
+  background: rgba(255, 255, 255, 0.36);
 }
 
-.encyclopedia-entry.undiscovered { opacity: 0.65; }
+.encyclopedia-entry.undiscovered {
+  opacity: 0.67;
+}
+
 .encyclopedia-icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--shadow);
-  background: linear-gradient(180deg, #f7d86d, #d89a25);
-  font-size: 1.35rem;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #a17d45;
+  border-radius: 50%;
+  background: #e5d3a7;
+  color: #59421f;
+  font-size: 1.3rem;
 }
-.undiscovered .encyclopedia-icon { filter: grayscale(1); }
-.encyclopedia-details { min-width: 0; }
-.encyclopedia-details strong { display: block; margin-bottom: 4px; }
+
+.undiscovered .encyclopedia-icon {
+  filter: grayscale(1);
+}
+
+.encyclopedia-details {
+  min-width: 0;
+}
+
+.encyclopedia-details strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #392513;
+  font-size: 1rem;
+}
+
 .encyclopedia-details small {
   display: block;
-  color: rgba(244, 241, 255, 0.72);
-  font-size: 0.68rem;
-  line-height: 1.45;
+  color: #705d43;
+  font-size: 0.7rem;
+  line-height: 1.5;
 }
-.encyclopedia-quantity { color: var(--lime) !important; }
+
+.encyclopedia-details p {
+  margin: 7px 0;
+  color: #51412d;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.encyclopedia-details p b {
+  display: block;
+  margin-bottom: 2px;
+  color: #70491e;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.encyclopedia-details p span {
+  display: block;
+}
+
+.encyclopedia-quantity {
+  color: #41603c !important;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .chronicle-chapters {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 700px) {
-  .encyclopedia-heading { align-items: flex-start; flex-direction: column; }
+  .encyclopedia-viewport {
+    padding: 8px;
+  }
+
+  .encyclopedia-book {
+    padding: 7px;
+  }
+
+  .encyclopedia-pages {
+    padding: 18px 14px;
+  }
+
+  .encyclopedia-heading,
+  .entries-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .entries-heading p {
+    text-align: left;
+  }
+
+  .encyclopedia-list {
+    grid-template-columns: 1fr;
+  }
 }

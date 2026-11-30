@@ -50,11 +50,48 @@
           <div class="inventory-list" id="inventoryList"></div>
         </div>
         <div class="catalog-viewport" id="encyclopediaView">
-          <div class="encyclopedia-heading">
-            <div><span class="pixel">Guild encyclopedia</span><p>Discover entries by purchasing goods. Duplicate copies strengthen your collection.</p></div>
-            <strong class="encyclopedia-progress" id="encyclopediaProgress">0 / 0 discovered</strong>
+          <div class="encyclopedia-book">
+            <div class="encyclopedia-pages">
+              <header class="encyclopedia-heading">
+                <div>
+                  <span class="book-kicker">Byterium Campaign · Guild record</span>
+                  <h2 class="book-title">Chronicles of the Byterium Road</h2>
+                  <p>Every object has a past. Purchase goods to uncover their definitions and histories, one entry at a time.</p>
+                </div>
+                <strong class="encyclopedia-progress" id="encyclopediaProgress">0 / 0 discovered</strong>
+              </header>
+
+              <section class="campaign-chronicle" aria-labelledby="chronicleTitle">
+                <div class="chronicle-heading">
+                  <span class="book-kicker">The guild chronicle</span>
+                  <h3 id="chronicleTitle">A company built one page at a time</h3>
+                </div>
+                <div class="chronicle-chapters">
+                  <article>
+                    <h4>I · The forge reopens</h4>
+                    <p>When the old roads of Byterium fell quiet, a small guild returned to the forge with 420 coins, a battered ledger, and no promise of an easy victory. Merlin-Byte took charge of the accounts. The forge opened its doors again, and the first trickle of passive income kept its lamps burning.</p>
+                  </article>
+                  <article>
+                    <h4>II · Things worth carrying</h4>
+                    <p>A Steel Sword and an Arcane Shield gave the first travelers a chance. Soon the shelves held relics, armor, potions, and charms; companions like Mira Ranger, Ember Knight, and Vale Healer joined the company. Each of the realm's 57 goods carries a story of its own. Copies gathered over time add their strength to the guild.</p>
+                  </article>
+                  <article>
+                    <h4>III · The road remembers</h4>
+                    <p>Beyond the shop, every journey can turn into a roadside clash. A roll of the dice decides what waits ahead: victory brings Byterium, defeat takes its toll. The guild grows through careful purchases, hard-won battles, and long service—not a single lucky day. The chronicle is still being written; every newly discovered item adds another page.</p>
+                  </article>
+                </div>
+              </section>
+
+              <div class="entries-heading">
+                <div>
+                  <span class="book-kicker">Field notes</span>
+                  <h3>Goods of the realm</h3>
+                </div>
+                <p>Undiscovered pages stay sealed until their item joins your collection.</p>
+              </div>
+              <div class="encyclopedia-list" id="encyclopediaList" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="encyclopedia-list" id="encyclopediaList" aria-live="polite"></div>
         </div>
       </section>
 
@@ -96,6 +133,5 @@
     <div class="maker-mark">Made by PM</div>
   </div>
   <script src="shopcntrl.js"></script>
-  <script src="shopfeatures.js"></script>
 </body>
 </html>

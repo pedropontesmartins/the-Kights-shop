@@ -66,26 +66,91 @@ const allItems = [
   { id: 'lunar-bastion', name: 'Lunar Bastion', type: 'Relic', price: 210, icon: '🌙', attack: 9, defense: 20, magic: 28, speed: 12, hp: 30 }
 ];
 
+const itemLore = {
+  'steel-sword': ['A dependable blade of tempered steel, balanced for a knight’s first campaign.', 'A village smith forged it from a fallen meteor’s iron. The guild chose it as the first weapon carried on the old road.'],
+  'arcane-shield': ['A warding shield etched with runes that turn aside both steel and stray magic.', 'Its first bearer survived a siege by tracing the shield’s forgotten runes in moonlight. The markings have guarded the guild ever since.'],
+  'moon-potion': ['A silver-blue draught that restores vitality and steadies the mind under moonlight.', 'A traveling apothecary bottled dew from the Moonwell after a long winter. Scouts still swear it shines brightest before a battle.'],
+  'dragon-helm': ['A heavy helm reinforced with dragon scale, built to protect without dulling a warrior’s senses.', 'The scales were gathered after a dragon left the highlands. The smith who shaped them vanished, leaving only this warm, faintly humming helm.'],
+  'crystal-orb': ['A clear focus crystal that gathers stray magic and reveals hidden currents of power.', 'An astronomer used it to chart a comet, then gifted it to the guild when the orb began showing roads no map contained.'],
+  'shadow-boots': ['Light leather boots that soften each step and lend their wearer uncanny speed.', 'A courier crossed the haunted marsh unseen in these boots. They were found at the guild gate the next morning, still dry.'],
+  'flame-censer': ['A brass censer whose steady ember strengthens spells and warms nearby allies.', 'Monks once carried its flame between mountain shrines. The fire never went out, even when the shrines were lost.'],
+  'thunder-bow': ['A longbow strung with storm-silk, releasing arrows with the force of a thunderclap.', 'Its maker trapped a bolt of lightning in the bow’s polished core. The first shot was heard from three valleys away.'],
+  'frost-ring': ['A pale ring that cools the air around its bearer and sharpens magical focus.', 'Carved from river ice that never melted, it passed from healer to healer during the great thaw.'],
+  'sunforge-spear': ['A radiant spear balanced for powerful thrusts and tempered in a sunlit forge.', 'Legend says its first strike split a battlefield cloud and ended a decade of darkness over the southern marches.'],
+  'raven-helm': ['A dark, keen-sighted helm made for scouts who keep watch through the longest night.', 'A raven dropped a black feather at the forge every dawn until the smith shaped this helm. The bird never returned.'],
+  'mist-vial': ['A restorative vapor sealed in glass, useful for mending wounds and masking a retreat.', 'The vial was distilled by lighthouse keepers from the fog that hid their island from raiders. One breath can still summon its silver veil.'],
+  'ember-knight': ['A loyal ally in scorched armor, equally ready to guard the line or lead a charge.', 'The knight stayed behind to defend a burning bridge so refugees could escape. The guild found them at dawn, still standing among the embers.'],
+  'mira-ranger': ['A sharp-eyed ranger whose bow and quick footwork make her a master of the open road.', 'Mira mapped the forest trails after rescuing a lost caravan. She joined the guild only after every traveler made it home.'],
+  'seren-mage': ['A practiced mage who channels precise spells from a calm and disciplined mind.', 'Seren learned magic by listening to the bells of an abandoned observatory. Each spell she casts echoes with their old harmony.'],
+  'stone-titan': ['A steadfast giant whose granite hide and immense strength anchor any formation.', 'Awakened beneath a collapsed mountain pass, the Titan lifted the rocks that had trapped an entire village. It has walked with the guild ever since.'],
+  'vale-healer': ['A compassionate healer who mends wounds with restorative light and quiet resolve.', 'Vale once treated both sides of a border skirmish beneath a white banner. The truce that followed became the guild’s first pact.'],
+  'sable-scout': ['A tireless scout with a wolf’s instincts, able to find a safe route through wild country.', 'Sable led the guild through a blizzard by following old wolf tracks. The pack watched from the ridge until the last traveler passed.'],
+  'lynx-sage': ['A perceptive sage whose nimble movements and deep knowledge unravel difficult magic.', 'The Sage guarded a library hidden in the pines for generations. It left only when the shelves began whispering the guild’s name.'],
+  'wyvern-rider': ['A daring rider and their wyvern, unmatched at scouting the skies and striking swiftly.', 'After rescuing a young wyvern from a hunter’s snare, the rider forged a bond that carried them above every wall in the realm.'],
+  'guild-axe': ['A broad-headed axe stamped with the guild mark, built for reliable work and hard fights.', 'Carpenters and guards forged it together to rebuild the guild hall. Its first battle was fought defending the very doors it helped make.'],
+  'watcher-lantern': ['A patient lantern that exposes hidden paths and keeps watch over a sleeping camp.', 'Its blue flame was lit by the last keeper of an ancient watchtower. It flickers whenever danger approaches from the dark.'],
+  'iron-cuirass': ['A sturdy iron breastplate that protects the wearer while preserving room to move.', 'The cuirass was hammered from the gates of a ruined fort. Every dent marks a defense held for someone else.'],
+  'silver-sigil': ['A polished silver charm that steadies defensive wards and amplifies spellwork.', 'A treaty-maker carried the sigil between rival courts. Its silver remained untarnished through every negotiation.'],
+  'phoenix-tea': ['A fragrant restorative brew that rekindles strength after exhausting battles.', 'The tea leaves grew where a phoenix shed its first feather. A monastery guarded the recipe until its final novice joined the guild.'],
+  'storm-talisman': ['A charged talisman that channels storm energy into quick, forceful movements.', 'Sailors tied it to their mast during a season of endless storms. When the skies cleared, they gave it to the first knight they met.'],
+  'royal-halberd': ['A commanding polearm combining a strong blade with the reach to control a battlefield.', 'The royal guard laid down this halberd rather than enforce an unjust decree. Its crest was replaced with the guild’s emblem.'],
+  'gilded-mail': ['Flexible mail threaded with gold, offering strong protection without sacrificing agility.', 'A guild artisan repaired it with fragments of a ceremonial banner. The gold thread now marks every place the armor once saved a life.'],
+  'granite-staff': ['A weighty staff that grounds its wielder and channels deep, earthbound magic.', 'Cut from a pillar in a forgotten quarry, it began to hum when carried near the old mountain roads.'],
+  'star-soup': ['A nourishing broth infused with celestial herbs to restore a traveler’s strength.', 'The recipe came from an astronomer who cooked beneath open skies. Each bowl was named for a constellation the guild had yet to discover.'],
+  'ivy-ward': ['A living charm of woven ivy that forms a gentle shield and carries nature magic.', 'It grew around a ruined shrine after its guardian fell. The vines opened when a healer offered water to the roots.'],
+  'cinder-kin': ['A fiery companion whose ember-born strength burns bright in the thick of battle.', 'Born from the last coals of a village hearth, this ally sought the people who kept its flame alive through winter.'],
+  'pearl-mender': ['A calm support ally who combines protective skill with restorative pearl magic.', 'The Mender recovered a pearl from a storm-wrecked ship and used its light to guide survivors home. The pearl has never dimmed.'],
+  'night-hawk': ['A swift aerial ally who surveys the battlefield and dives at just the right moment.', 'It once carried messages between besieged watchposts after every rider had been turned back. The guild gave it a place at the table.'],
+  'glass-druid': ['A thoughtful druid who bends moonlit nature magic with unusual precision.', 'The Druid tended a crystal garden that bloomed only at night. When the glass flowers began to fade, they set out to find their lost source.'],
+  'ash-vanguard': ['A heavily armored defender who protects allies and holds ground under pressure.', 'The Vanguard walked through the ashes of a fallen keep carrying its banner. Every survivor who saw it found the courage to follow.'],
+  'sylvan-falcon': ['A keen forest falcon that scouts from above and strikes with remarkable speed.', 'Raised by wardens of the greenwood, it returned each spring with news from distant trails. This year, it brought the guild a map.'],
+  'star-chart': ['An enchanted chart that turns the night sky into a guide for travelers and spellcasters.', 'A navigator drew it during a voyage with no horizon. The stars shifted, but the chart always pointed toward a safe harbor.'],
+  'sunbarrel': ['A sun-warmed relic that stores radiant energy for protection and powerful strikes.', 'Found in a desert observatory, the barrel held sunlight from a summer long past. Its first keeper used that warmth to save a frozen caravan.'],
+  'iron-mace': ['A compact iron mace designed to deliver dependable force through heavy armor.', 'A blacksmith made it from the iron lock of a prison opened by the guild. The weapon became a promise that no one would be left behind.'],
+  'glacier-vow': ['A cool-toned charm that strengthens defenses and focuses icy magic.', 'Two explorers exchanged vows beside a glacier that had stood for ages. The charm survived their journey and remembers their promise.'],
+  'dawn-apple': ['A crisp enchanted fruit that restores health and brings a little warmth to the spirit.', 'The first apple ripened on a tree planted after a long siege. Its golden skin became a sign that the valley could begin again.'],
+  'copper-plate': ['A light copper guard that offers practical protection for everyday guild work.', 'Repaired many times with scraps from the guild workshop, this plate bears the marks of every apprentice who helped save it.'],
+  'sapphire-crown': ['A sapphire-set circlet that sharpens magical senses and inspires steady leadership.', 'A queen wore it while rebuilding her city, then gifted it to the guild when peace finally took root.'],
+  'gale-sabre': ['A curved sabre that catches the wind, letting its wielder move and strike in a flash.', 'A duelist carried it across the high passes without ever drawing it in anger. The blade first sang when used to defend a stranded caravan.'],
+  'moss-plate': ['A nature-blessed armor plate that turns forest growth into resilient protection.', 'Moss covered the armor while its wearer guarded a grove for a hundred years. When the grove was safe, the armor was offered to a new guardian.'],
+  'runebloom': ['A rare flowering relic whose runes channel magic into quick, forceful bursts.', 'The bloom appeared in a battlefield long after the fighting ended. A field medic carried it home, and peace took hold soon after.'],
+  'jade-potion': ['A bright green tonic that restores health and clears the mind for another encounter.', 'Brewers of the eastern gardens perfected it for messengers crossing the jade mountains. The recipe is shared with every guild courier.'],
+  'thorn-blade': ['A keen-edged sword with a thorned guard, made to punish enemies who press too close.', 'The blade was fashioned from a briar that grew around a sealed gate. It was drawn only when the gate opened from within.'],
+  'ember-guard': ['A seasoned ally in heat-tempered armor, able to defend the guild through fierce assaults.', 'The Guard held a volcanic pass open long enough for an evacuation. The rescued settlement now sends a new recruit each year.'],
+  'highland-scout': ['A sure-footed scout whose long-range aim and quick pace excel across rugged terrain.', 'The Scout mapped a route over the highlands after the old bridge fell. Every marker along the path bears a small guild arrow.'],
+  'aurora-archivist': ['A learned ally who preserves old knowledge and turns it into powerful magical insight.', 'The Archivist recovered scattered records beneath the northern lights. The pages rearrange themselves whenever a new story is added.'],
+  'rune-priest': ['A devoted spellcaster who combines protective rites with potent rune magic.', 'The Priest restored the runes on a ruined roadside shrine, one letter at a time. Travelers began leaving offerings of thanks before the work was done.'],
+  'azure-warden': ['A formidable guardian whose blue armor and practiced magic protect the whole party.', 'The Warden defended the Azure Gate through seven nights of siege. At sunrise, the attackers laid down their arms and asked to join the watch.'],
+  'dawn-sentinel': ['A vigilant ally who draws strength from the first light and rallies nearby companions.', 'The Sentinel kept a beacon burning through a winter without sunrise. When dawn returned, the first light settled on its shield.'],
+  'starforged-helm': ['A rare helm tempered with star-metal, built to defend against physical and magical threats.', 'Forged from a fragment that fell during a meteor shower, it was carried by a guardian who watched the night sky for returning lights.'],
+  'lunar-bastion': ['A moonlit relic that surrounds its bearer with a durable ward and quiet magical strength.', 'The Bastion was discovered beneath an eclipse altar. It protected the nearby village until the moon emerged, then chose a new keeper.']
+};
+
 const SHOP_SIZE = 10;
 const categoryAchievementTypes = ['Weapon', 'Armor', 'Ally', 'Relic', 'Consumable', 'Accessory'];
 
 const achievements = [
   { id: 'first-steps', title: 'First Steps', description: 'Buy your first item.', check: () => state.ownedIds.size >= 1 },
-  { id: 'guild-binder', title: 'Guild Binder', description: 'Own 3 items.', check: () => state.ownedIds.size >= 3 },
-  { id: 'forge-scout', title: 'Forge Scout', description: 'Own 5 items.', check: () => state.ownedIds.size >= 5 },
+  { id: 'guild-binder', title: 'Guild Binder', description: 'Own 3 items.', check: () => getTotalOwnedCount() >= 3 },
+  { id: 'forge-scout', title: 'Forge Scout', description: 'Own 5 items.', check: () => getTotalOwnedCount() >= 5 },
   { id: 'battle-ready', title: 'Battle Ready', description: 'Reach 150 team power.', check: () => getTeamStats().power >= 150 },
   { id: 'silver-ledger', title: 'Silver Ledger', description: 'Spend 5,000 Byterium.', check: () => state.spent >= 5000 },
-  { id: 'potion-keeper', title: 'Potion Keeper', description: 'Own a consumable.', check: () => getOwnedItems().some(item => item.type === 'Consumable') },
-  { id: 'veteran-rank', title: 'Veteran Rank', description: 'Own 10 items.', check: () => state.ownedIds.size >= 10 },
-  { id: 'banner-bearer', title: 'Banner Bearer', description: 'Own 5 allies.', check: () => getOwnedItems().filter(item => item.type === 'Ally').length >= 5 },
+  { id: 'potion-keeper', title: 'Potion Keeper', description: 'Own a consumable.', check: () => getOwnedTypeCount('Consumable') > 0 },
+  { id: 'veteran-rank', title: 'Veteran Rank', description: 'Own 10 items.', check: () => getTotalOwnedCount() >= 10 },
+  { id: 'banner-bearer', title: 'Banner Bearer', description: 'Own 5 allies.', check: () => getOwnedTypeCount('Ally') >= 5 },
   { id: 'roadside-victor', title: 'Roadside Victor', description: 'Win 3 encounters.', check: () => state.roadsideWins >= 3 },
   { id: 'wealthy-warden', title: 'Wealthy Warden', description: 'Reach 2,000 Byterium.', check: () => state.wallet >= 2000 },
-  { id: 'true-ally', title: 'True Ally', description: 'Own 8 allies.', check: () => getOwnedItems().filter(item => item.type === 'Ally').length >= 8 },
+  { id: 'true-ally', title: 'True Ally', description: 'Own 8 allies.', check: () => getOwnedTypeCount('Ally') >= 8 },
   { id: 'guild-master', title: 'Guild Master', description: 'Reach 500 team power.', check: () => getTeamStats().power >= 500 },
   { id: 'grand-campaign', title: 'Grand Campaign', description: 'Spend 250,000 Byterium.', check: () => state.spent >= 250000 },
-  { id: 'crown-of-the-realm', title: 'Crown of the Realm', description: 'Own 25 items.', check: () => state.ownedIds.size >= 25 },
+  { id: 'crown-of-the-realm', title: 'Crown of the Realm', description: 'Own 25 items.', check: () => getTotalOwnedCount() >= 25 },
   { id: 'coin-hoarder', title: 'Coin Hoarder', description: 'Hold 10,000 Byterium.', check: () => state.wallet >= 10000 },
   { id: 'peace-at-last', title: 'Peace at Last', description: 'Spend 1,000,000 and own every item.', check: () => state.spent >= 1000000 && state.ownedIds.size === allItems.length },
+  { id: 'guild-chronicler', title: 'Guild Chronicler', description: 'Discover 25 different goods.', check: () => state.ownedIds.size >= 25 },
+  { id: 'road-seasoned', title: 'Road-Seasoned', description: 'Win 15 roadside clashes.', check: () => state.roadsideWins >= 15 },
+  { id: 'quartermaster', title: 'Quartermaster', description: 'Own 50 goods in total.', check: () => getTotalOwnedCount() >= 50 },
+  { id: 'deep-coffers', title: 'Deep Coffers', description: 'Spend 10,000 Byterium.', check: () => state.spent >= 10000 },
+  { id: 'byterium-legend', title: 'Byterium Legend', description: 'Own 100 goods and discover every item.', check: () => getTotalOwnedCount() >= 100 && state.ownedIds.size === allItems.length },
   ...categoryAchievementTypes.map(type => ({
     id: `full-${type.toLowerCase()}-collection`,
     title: `${type} Collector`,
@@ -103,6 +168,7 @@ const state = {
   couponBonus: 0,
   couponUsed: new Set(),
   ownedIds: new Set(),
+  itemCounts: new Map(),
   spent: 0,
   achievements: new Set(),
   shop: [],
@@ -153,8 +219,14 @@ function formatByterium(value) {
   return `${value} B`;
 }
 
-function getOwnedItems() {
-  return allItems.filter(item => state.ownedIds.has(item.id));
+function getOwnedTypeCount(type) {
+  return allItems
+    .filter(item => item.type === type)
+    .reduce((total, item) => total + (state.itemCounts.get(item.id) || 0), 0);
+}
+
+function getTotalOwnedCount() {
+  return [...state.itemCounts.values()].reduce((total, count) => total + count, 0);
 }
 
 function getItemMultiplier(item) {
@@ -168,33 +240,36 @@ function getItemMultiplier(item) {
 }
 
 function getPassiveIncome() {
-  const owned = getOwnedItems();
-  const allyCount = owned.filter(item => item.type === 'Ally').length;
-  const multiplierTotal = owned
+  const allyCount = getOwnedTypeCount('Ally');
+  const multiplierTotal = allItems
     .filter(item => item.type !== 'Ally')
-    .reduce((sum, item) => sum + getItemMultiplier(item), 0);
+    .reduce((sum, item) => sum + getItemMultiplier(item) * (state.itemCounts.get(item.id) || 0), 0);
 
   return Math.max(1, Math.round((1 + allyCount) * (1 + multiplierTotal / 8)));
 }
 
 function renderInventory() {
-  const owned = getOwnedItems();
-  inventoryCountEl.textContent = String(owned.length);
+  const owned = allItems.filter(item => (state.itemCounts.get(item.id) || 0) > 0);
+  inventoryCountEl.textContent = String(getTotalOwnedCount());
 
   if (!owned.length) {
     inventoryListEl.innerHTML = '<div class="empty-inventory">Your inventory is empty. Buy an ally, relic, or gear to start building your guild.</div>';
     return;
   }
 
-  inventoryListEl.innerHTML = owned.map(item => `
+  inventoryListEl.innerHTML = owned.map(item => {
+    const count = state.itemCounts.get(item.id);
+    const combinedMultiplier = getItemMultiplier(item) * count;
+    return `
     <div class="inventory-item">
       <div class="inventory-icon">${item.icon}</div>
       <div class="inventory-meta">
-        <strong>${item.name}</strong>
-        <span>${item.type} • x${getItemMultiplier(item).toFixed(1)}</span>
+        <strong>${item.name} <span class="stack-count">×${count}</span></strong>
+        <span>${item.type} • combined multiplier x${combinedMultiplier.toFixed(1)}</span>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function getCartTotal() {
@@ -211,13 +286,7 @@ function shuffle(items) {
 }
 
 function generateShop() {
-  const available = shuffle(allItems.filter(item => !state.ownedIds.has(item.id)));
-  state.shop = available.slice(0, SHOP_SIZE);
-
-  if (state.shop.length === 0) {
-    state.shop = shuffle(allItems).slice(0, Math.min(SHOP_SIZE, allItems.length));
-  }
-
+  state.shop = shuffle(allItems).slice(0, Math.min(SHOP_SIZE, allItems.length));
   stockCountEl.textContent = `${state.shop.length} shown`;
 }
 
@@ -228,16 +297,16 @@ function refreshShop() {
 
 function renderCatalog() {
   catalogEl.innerHTML = state.shop.map((item) => {
-    const owned = state.ownedIds.has(item.id);
+    const count = state.itemCounts.get(item.id) || 0;
     return `
-      <article class="item ${item.type === 'Ally' ? 'ally-item' : ''} ${owned ? 'owned-item' : ''}" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-icon="${item.icon}">
+      <article class="item ${item.type === 'Ally' ? 'ally-item' : ''} ${count ? 'owned-item' : ''}" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-icon="${item.icon}">
         <div class="item-visual">${item.icon}</div>
         <div class="item-content">
-          <div class="item-tag">${item.type}</div>
+          <div class="item-tag">${item.type}${count ? ` · owned ${count}` : ''}</div>
           <h3 class="item-name">${item.name}</h3>
           <div class="item-meta">
             <span class="price">${item.price} B</span>
-            <button class="add-btn" type="button" ${owned ? 'disabled' : ''}>${owned ? 'Owned' : 'Add'}</button>
+            <button class="add-btn" type="button">${count ? 'Buy again' : 'Add'}</button>
           </div>
         </div>
       </article>
@@ -247,14 +316,19 @@ function renderCatalog() {
 
 function getTeamStats() {
   const totals = { attack: 0, defense: 0, magic: 0, speed: 0, hp: 0 };
-  const owned = getOwnedItems();
 
-  owned.forEach((item) => {
-    totals.attack += item.attack || 0;
-    totals.defense += item.defense || 0;
-    totals.magic += item.magic || 0;
-    totals.speed += item.speed || 0;
-    totals.hp += item.hp || 0;
+  allItems.forEach((item) => {
+    const count = state.itemCounts.get(item.id) || 0;
+    const multiplier = getItemMultiplier(item) * count;
+    totals.attack += (item.attack || 0) * multiplier;
+    totals.defense += (item.defense || 0) * multiplier;
+    totals.magic += (item.magic || 0) * multiplier;
+    totals.speed += (item.speed || 0) * multiplier;
+    totals.hp += (item.hp || 0) * multiplier;
+  });
+
+  Object.keys(totals).forEach(stat => {
+    totals[stat] = Math.round(totals[stat]);
   });
 
   const power = Math.round(
@@ -316,7 +390,7 @@ function checkAchievements() {
 
 function updateWallet() {
   walletAmountEl.textContent = state.wallet;
-  const bonusText = state.kingMode ? ' + 1000/s' : '';
+  const bonusText = state.kingMode ? ' + 1,000,000/s' : '';
   passiveIncomeValueEl.textContent = `${getPassiveIncome()} / 2s${bonusText}`;
 }
 
@@ -401,7 +475,7 @@ function applyCoupon() {
     state.couponUsed.add(code);
     state.kingMode = true;
     couponInput.value = '';
-    couponStatusEl.textContent = 'King mode activated! +1000 Byterium per second.';
+    couponStatusEl.textContent = 'King mode activated! +1,000,000 Byterium per second.';
     couponStatusEl.classList.remove('error');
     updateWallet();
     updateCartUI();
@@ -448,6 +522,8 @@ function checkout() {
   state.spent += subtotal;
 
   state.cart.forEach(item => {
+    const count = (state.itemCounts.get(item.id) || 0) + item.qty;
+    state.itemCounts.set(item.id, count);
     state.ownedIds.add(item.id);
   });
 
@@ -459,6 +535,7 @@ function checkout() {
   updateWallet();
   updateCartUI();
   renderInventory();
+  renderEncyclopedia();
   refreshShop();
   updateTeamPower();
   checkAchievements();
@@ -484,8 +561,10 @@ function rerollShop() {
 function rollEncounter() {
   const teamStats = getTeamStats();
   const dice = Math.ceil(Math.random() * 20);
-  const dangerBias = Math.random() < 0.7 ? 1.35 : 1.0;
-  const enemyPower = Math.max(25, Math.round((Math.random() * 220 + dice * 14) * dangerBias));
+  const dangerBias = Math.random() < 0.95
+    ? 2.5 + Math.random() * 1.5
+    : 0.55 + Math.random() * 0.35;
+  const enemyPower = Math.max(450, Math.round(teamStats.power * dangerBias + dice * 12 + Math.random() * 120));
 
   enemyDiceEl.textContent = dice;
   enemyPowerEl.textContent = enemyPower;
@@ -513,15 +592,55 @@ function rollEncounter() {
 function toggleView(target) {
   const shopView = document.getElementById('shopView');
   const inventoryView = document.getElementById('inventoryView');
+  const encyclopediaView = document.getElementById('encyclopediaView');
   const buttons = document.querySelectorAll('.tab-btn');
 
   shopView.classList.toggle('active', target === 'shop');
   inventoryView.classList.toggle('active', target === 'inventory');
+  encyclopediaView.classList.toggle('active', target === 'encyclopedia');
 
   buttons.forEach(button => {
     const active = button.dataset.view === target;
     button.classList.toggle('active', active);
   });
+}
+
+function renderEncyclopedia() {
+  const discoveredCount = allItems.filter(item => (state.itemCounts.get(item.id) || 0) > 0).length;
+  document.getElementById('encyclopediaProgress').textContent = `${discoveredCount} / ${allItems.length} discovered`;
+  const entries = [...allItems].sort((a, b) => {
+    const aDiscovered = (state.itemCounts.get(a.id) || 0) > 0;
+    const bDiscovered = (state.itemCounts.get(b.id) || 0) > 0;
+    return Number(bDiscovered) - Number(aDiscovered);
+  });
+  document.getElementById('encyclopediaList').innerHTML = entries.map(item => {
+    const count = state.itemCounts.get(item.id) || 0;
+    if (!count) {
+      return `
+        <article class="encyclopedia-entry undiscovered">
+          <div class="encyclopedia-icon" aria-hidden="true">?</div>
+          <div class="encyclopedia-details">
+            <strong>Sealed page</strong>
+            <small>Purchase this good to reveal its definition and history.</small>
+          </div>
+        </article>`;
+    }
+
+    const [definition, history] = itemLore[item.id];
+    const combinedMultiplier = getItemMultiplier(item) * count;
+    return `
+      <article class="encyclopedia-entry discovered">
+        <div class="encyclopedia-icon" aria-hidden="true">${item.icon}</div>
+        <div class="encyclopedia-details">
+          <strong>${item.name}</strong>
+          <small>${item.type} · ${item.price} B</small>
+          <p><b>Definition</b><span>${definition}</span></p>
+          <p><b>History</b><span>${history}</span></p>
+          <small class="encyclopedia-quantity">Owned: ${count} · combined multiplier: x${combinedMultiplier.toFixed(1)}</small>
+          <small>ATK ${item.attack} · DEF ${item.defense} · MAG ${item.magic} · SPD ${item.speed} · HP ${item.hp}</small>
+        </div>
+      </article>`;
+  }).join('');
 }
 
 function toggleAchievements() {
@@ -546,12 +665,6 @@ document.addEventListener('click', (event) => {
     const item = state.shop.find(entry => entry.id === itemCard.dataset.id);
 
     if (!item) {
-      return;
-    }
-
-    if (state.ownedIds.has(item.id)) {
-      couponStatusEl.textContent = `${item.name} is already in your roster.`;
-      couponStatusEl.classList.add('error');
       return;
     }
 
@@ -600,6 +713,7 @@ couponInput.addEventListener('keydown', (event) => {
 generateShop();
 renderCatalog();
 renderInventory();
+renderEncyclopedia();
 updateWallet();
 updateCartUI();
 updateTeamPower();
@@ -613,7 +727,7 @@ setInterval(() => {
 
 setInterval(() => {
   if (state.kingMode) {
-    state.wallet += 1000;
+    state.wallet += 1000000;
     updateWallet();
     updateTeamPower();
     checkAchievements();

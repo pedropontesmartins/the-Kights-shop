@@ -138,7 +138,6 @@ button, input {
 .pixel {
   text-transform: uppercase;
   letter-spacing: 1px;
-  text-shadow: 3px 3px 0 var(--shadow);
 }
 
 .shop {
@@ -293,6 +292,8 @@ h1 {
 .catalog-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
