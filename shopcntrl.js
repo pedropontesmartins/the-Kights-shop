@@ -159,7 +159,8 @@ const achievements = [
       const categoryItems = allItems.filter(item => item.type === type);
       return categoryItems.length > 0 && categoryItems.every(item => state.ownedIds.has(item.id));
     }
-  }))
+  })),
+  { id: 'the-last-page', title: 'The Last Page', description: 'Discover every good and complete the campaign.', check: () => state.ownedIds.size === allItems.length }
 ];
 
 const state = {
@@ -173,11 +174,15 @@ const state = {
   achievements: new Set(),
   shop: [],
   roadsideWins: 0,
-  kingMode: false
+  kingMode: false,
+  hatredMode: false,
+  finalCutsceneShown: false
 };
 
 const startScreenEl = document.getElementById('startScreen');
 const startGameBtn = document.getElementById('startGameBtn');
+const endingScreenEl = document.getElementById('endingScreen');
+const endingContinueBtn = document.getElementById('endingContinueBtn');
 const shopRootEl = document.getElementById('shopRoot');
 const walletAmountEl = document.getElementById('walletAmount');
 const cartItemsEl = document.getElementById('cartItems');
@@ -386,12 +391,21 @@ function checkAchievements() {
     }
   });
   renderAchievements();
+
+  if (state.ownedIds.size === allItems.length && !state.finalCutsceneShown) {
+    state.finalCutsceneShown = true;
+    endingScreenEl.hidden = false;
+    endingContinueBtn.focus();
+  }
 }
 
 function updateWallet() {
   walletAmountEl.textContent = state.wallet;
-  const bonusText = state.kingMode ? ' + 1,000,000/s' : '';
-  passiveIncomeValueEl.textContent = `${getPassiveIncome()} / 2s${bonusText}`;
+  const effects = [
+    state.kingMode ? '+ 1,000,000/s' : '',
+    state.hatredMode ? '- 100,000/s' : ''
+  ].filter(Boolean);
+  passiveIncomeValueEl.textContent = `${getPassiveIncome()} / 2s${effects.length ? ` ${effects.join(' ')}` : ''}`;
 }
 
 function updateCartUI() {
@@ -468,6 +482,43 @@ function applyCoupon() {
   if (state.couponUsed.has(code)) {
     couponStatusEl.textContent = 'That coupon was already claimed.';
     couponStatusEl.classList.add('error');
+    return;
+  }
+
+  if (code === 'ZERARJOGO') {
+    state.couponUsed.add(code);
+    allItems.forEach(item => {
+      state.ownedIds.add(item.id);
+      state.itemCounts.set(item.id, 1);
+    });
+    state.cart = [];
+    couponInput.value = '';
+    couponStatusEl.textContent = 'Campaign complete! Enjoy the final cutscene.';
+    couponStatusEl.classList.remove('error');
+    renderCatalog();
+    renderInventory();
+    renderEncyclopedia();
+    updateWallet();
+    updateCartUI();
+    updateTeamPower();
+    checkAchievements();
+    return;
+  }
+
+  if (code === 'GAME OVER') {
+    resetGame();
+    couponStatusEl.textContent = 'GAME OVER! Your campaign has been reset.';
+    couponStatusEl.classList.remove('error');
+    return;
+  }
+
+  if (code === 'IHATEKNIGHTSSHOP') {
+    state.couponUsed.add(code);
+    state.hatredMode = true;
+    couponInput.value = '';
+    couponStatusEl.textContent = 'Cursed! You lose up to 100,000 Byterium every second.';
+    couponStatusEl.classList.remove('error');
+    updateWallet();
     return;
   }
 
@@ -649,6 +700,41 @@ function toggleAchievements() {
   toggleAchievementsBtn.setAttribute('aria-label', hidden ? 'Show achievements' : 'Hide achievements');
 }
 
+function resetGame() {
+  state.wallet = 420;
+  state.cart = [];
+  state.couponBonus = 0;
+  state.couponUsed.clear();
+  state.ownedIds.clear();
+  state.itemCounts.clear();
+  state.spent = 0;
+  state.achievements.clear();
+  state.roadsideWins = 0;
+  state.kingMode = false;
+  state.hatredMode = false;
+  state.finalCutsceneShown = false;
+
+  endingScreenEl.hidden = true;
+  couponInput.value = '';
+  enemyDiceEl.textContent = '--';
+  enemyPowerEl.textContent = '0';
+  battleResultEl.textContent = 'No battle yet.';
+  battleResultEl.classList.remove('bad', 'good');
+  toggleView('shop');
+  achievementBoxEl.classList.remove('hidden');
+  toggleAchievementsBtn.textContent = 'Hide';
+  toggleAchievementsBtn.setAttribute('aria-label', 'Hide achievements');
+
+  generateShop();
+  renderCatalog();
+  renderInventory();
+  renderEncyclopedia();
+  updateWallet();
+  updateCartUI();
+  updateTeamPower();
+  checkAchievements();
+}
+
 function startGame() {
   startScreenEl.classList.add('hidden');
   shopRootEl.classList.add('ready');
@@ -703,6 +789,9 @@ rerollBtn.addEventListener('click', rerollShop);
 battleBtn.addEventListener('click', rollEncounter);
 toggleAchievementsBtn.addEventListener('click', toggleAchievements);
 startGameBtn.addEventListener('click', startGame);
+endingContinueBtn.addEventListener('click', () => {
+  endingScreenEl.hidden = true;
+});
 
 couponInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
@@ -730,6 +819,14 @@ setInterval(() => {
     state.wallet += 1000000;
     updateWallet();
     updateTeamPower();
+    checkAchievements();
+  }
+}, 1000);
+
+setInterval(() => {
+  if (state.hatredMode) {
+    state.wallet = Math.max(0, state.wallet - 100000);
+    updateWallet();
     checkAchievements();
   }
 }, 1000);
