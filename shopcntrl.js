@@ -485,6 +485,26 @@ function applyCoupon() {
     return;
   }
 
+  if (code === 'ZERARJOGO') {
+    state.couponUsed.add(code);
+    allItems.forEach(item => {
+      state.ownedIds.add(item.id);
+      state.itemCounts.set(item.id, 1);
+    });
+    state.cart = [];
+    couponInput.value = '';
+    couponStatusEl.textContent = 'Campaign complete! Enjoy the final cutscene.';
+    couponStatusEl.classList.remove('error');
+    renderCatalog();
+    renderInventory();
+    renderEncyclopedia();
+    updateWallet();
+    updateCartUI();
+    updateTeamPower();
+    checkAchievements();
+    return;
+  }
+
   if (code === 'GAME OVER') {
     resetGame();
     couponStatusEl.textContent = 'GAME OVER! Your campaign has been reset.';
