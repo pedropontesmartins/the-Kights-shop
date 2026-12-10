@@ -472,6 +472,7 @@ function removeItem(id) {
 
 function applyCoupon() {
   const code = couponInput.value.trim().toUpperCase();
+  const normalizedCode = code.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_-]+/g, '');
 
   if (!code) {
     couponStatusEl.textContent = 'Enter a code first.';
@@ -479,17 +480,17 @@ function applyCoupon() {
     return;
   }
 
-  if (state.couponUsed.has(code)) {
+  if (state.couponUsed.has(code) || state.couponUsed.has(normalizedCode)) {
     couponStatusEl.textContent = 'That coupon was already claimed.';
     couponStatusEl.classList.add('error');
     return;
   }
 
-  if (code === 'ZERARJOGO') {
-    state.couponUsed.add(code);
+  if (normalizedCode === 'ZERARJOGO' || normalizedCode === 'ZERAROJOGO') {
+    state.couponUsed.add(normalizedCode);
     allItems.forEach(item => {
       state.ownedIds.add(item.id);
-      state.itemCounts.set(item.id, 1);
+      state.itemCounts.set(item.id, (state.itemCounts.get(item.id) || 0) + 1);
     });
     state.cart = [];
     couponInput.value = '';
@@ -505,15 +506,15 @@ function applyCoupon() {
     return;
   }
 
-  if (code === 'GAME OVER') {
+  if (normalizedCode === 'GAMEOVER') {
     resetGame();
     couponStatusEl.textContent = 'GAME OVER! Your campaign has been reset.';
     couponStatusEl.classList.remove('error');
     return;
   }
 
-  if (code === 'IHATEKNIGHTSSHOP') {
-    state.couponUsed.add(code);
+  if (normalizedCode === 'IHATEKNIGHTSSHOP') {
+    state.couponUsed.add(normalizedCode);
     state.hatredMode = true;
     couponInput.value = '';
     couponStatusEl.textContent = 'Cursed! You lose up to 100,000 Byterium every second.';
@@ -522,8 +523,8 @@ function applyCoupon() {
     return;
   }
 
-  if (code === 'ILOVEKNIGHTSSHOP') {
-    state.couponUsed.add(code);
+  if (normalizedCode === 'ILOVEKNIGHTSSHOP') {
+    state.couponUsed.add(normalizedCode);
     state.kingMode = true;
     couponInput.value = '';
     couponStatusEl.textContent = 'King mode activated! +1,000,000 Byterium per second.';
@@ -715,6 +716,8 @@ function resetGame() {
   state.finalCutsceneShown = false;
 
   endingScreenEl.hidden = true;
+  startScreenEl.classList.remove('hidden');
+  shopRootEl.classList.remove('ready');
   couponInput.value = '';
   enemyDiceEl.textContent = '--';
   enemyPowerEl.textContent = '0';
