@@ -129,6 +129,22 @@ const itemLore = {
 const SHOP_SIZE = 10;
 const categoryAchievementTypes = ['Weapon', 'Armor', 'Ally', 'Relic', 'Consumable', 'Accessory'];
 
+const endingScenes = [
+  {
+    title: 'The last page',
+    copy: 'The final sealed page opens. Every relic, weapon, and companion has found its place in the guild ledger.'
+  },
+  {
+    title: 'A guild united',
+    copy: 'Merlin-Byte closes the ledger as the companions gather around the forge. The Byterium Road is safe again, and the realm celebrates your work.'
+  },
+  {
+    title: 'A legend is forged',
+    copy: 'You uncovered every page, gathered every good, and carried the guild to the end of the Byterium Road. The realm will remember your name.'
+  }
+];
+let endingSceneIndex = 0;
+
 const achievements = [
   { id: 'first-steps', title: 'First Steps', description: 'Buy your first item.', check: () => state.ownedIds.size >= 1 },
   { id: 'guild-binder', title: 'Guild Binder', description: 'Own 3 items.', check: () => getTotalOwnedCount() >= 3 },
@@ -182,6 +198,9 @@ const state = {
 const startScreenEl = document.getElementById('startScreen');
 const startGameBtn = document.getElementById('startGameBtn');
 const endingScreenEl = document.getElementById('endingScreen');
+const endingTitleEl = document.getElementById('endingTitle');
+const endingCopyEl = document.getElementById('endingCopy');
+const endingSceneCounterEl = document.getElementById('endingSceneCounter');
 const endingContinueBtn = document.getElementById('endingContinueBtn');
 const shopRootEl = document.getElementById('shopRoot');
 const walletAmountEl = document.getElementById('walletAmount');
@@ -371,7 +390,7 @@ function updateTeamPower() {
 
 function renderAchievements() {
   achievementListEl.innerHTML = achievements.map((achievement) => {
-    const unlocked = achievement.check();
+    const unlocked = state.achievements.has(achievement.id);
     return `
       <div class="achievement ${unlocked ? 'unlocked' : 'locked'}">
         <span class="achievement-badge">${unlocked ? '✓' : '•'}</span>
@@ -390,13 +409,34 @@ function checkAchievements() {
       state.achievements.add(achievement.id);
     }
   });
-  renderAchievements();
 
   if (state.ownedIds.size === allItems.length && !state.finalCutsceneShown) {
+    achievements.forEach(achievement => state.achievements.add(achievement.id));
     state.finalCutsceneShown = true;
+    renderEndingScene(0);
     endingScreenEl.hidden = false;
     endingContinueBtn.focus();
   }
+
+  renderAchievements();
+}
+
+function renderEndingScene(index) {
+  const scene = endingScenes[index];
+  endingTitleEl.textContent = scene.title;
+  endingCopyEl.textContent = scene.copy;
+  endingSceneCounterEl.textContent = `Scene ${index + 1} of ${endingScenes.length}`;
+  endingContinueBtn.textContent = index === endingScenes.length - 1 ? 'Continue exploring' : 'Next scene';
+}
+
+function advanceEndingScene() {
+  if (endingSceneIndex === endingScenes.length - 1) {
+    endingScreenEl.hidden = true;
+    return;
+  }
+
+  endingSceneIndex += 1;
+  renderEndingScene(endingSceneIndex);
 }
 
 function updateWallet() {
@@ -714,6 +754,7 @@ function resetGame() {
   state.kingMode = false;
   state.hatredMode = false;
   state.finalCutsceneShown = false;
+  endingSceneIndex = 0;
 
   endingScreenEl.hidden = true;
   startScreenEl.classList.remove('hidden');
@@ -793,7 +834,7 @@ battleBtn.addEventListener('click', rollEncounter);
 toggleAchievementsBtn.addEventListener('click', toggleAchievements);
 startGameBtn.addEventListener('click', startGame);
 endingContinueBtn.addEventListener('click', () => {
-  endingScreenEl.hidden = true;
+  advanceEndingScene();
 });
 
 couponInput.addEventListener('keydown', (event) => {

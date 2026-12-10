@@ -96,6 +96,14 @@ button, input {
   font-size: 0.75rem;
 }
 
+.ending-card .ending-progress {
+  margin-bottom: 10px;
+  color: var(--cyan);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .ending-emblem {
   color: var(--gold);
   font-size: 4rem;

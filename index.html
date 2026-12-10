@@ -23,12 +23,13 @@
   </div>
 
   <div class="ending-screen" id="endingScreen" role="dialog" aria-modal="true" aria-labelledby="endingTitle" hidden>
-    <div class="ending-card">
+    <div class="ending-card" id="endingCard">
       <p class="ending-kicker pixel">The final chronicle</p>
       <div class="ending-emblem" aria-hidden="true">✦</div>
       <h2 class="pixel" id="endingTitle">A legend is forged</h2>
-      <p>You uncovered every page, gathered every good, and carried the guild to the end of the Byterium Road. The realm will remember your name.</p>
-      <button type="button" class="start-btn pixel" id="endingContinueBtn">Continue exploring</button>
+      <p class="ending-progress pixel" id="endingSceneCounter" aria-live="polite"></p>
+      <p id="endingCopy" aria-live="polite"></p>
+      <button type="button" class="start-btn pixel" id="endingContinueBtn">Next scene</button>
     </div>
   </div>
 
