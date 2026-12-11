@@ -274,3 +274,184 @@ input:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+.catalog-viewport {
+  height: min(760px, calc(100vh - 230px));
+  min-height: 460px;
+  overflow: auto;
+  scrollbar-color: rgba(114, 241, 255, 0.5) rgba(16, 11, 31, 0.35);
+  scrollbar-width: thin;
+}
+
+#encyclopediaView.catalog-viewport {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+#shopView .catalog {
+  align-content: start;
+}
+
+.catalog-actions .reroll-btn {
+  display: none;
+}
+
+.layout:has(#shopView.active) .catalog-actions .reroll-btn {
+  display: inline-block;
+}
+
+.layout:has(#achievementsView.active),
+.layout:has(#clickerView.active) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout:has(#achievementsView.active) > .sidebar-panel,
+.layout:has(#clickerView.active) > .sidebar-panel {
+  display: none;
+}
+
+.layout:has(#achievementsView.active) > .catalog-panel,
+.layout:has(#clickerView.active) > .catalog-panel {
+  grid-column: 1 / -1;
+}
+
+.achievements-viewport,
+.clicker-viewport {
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.achievements-page {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 56px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 52px);
+  border: 1px solid rgba(255, 220, 142, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(38, 28, 64, 0.9), rgba(20, 15, 36, 0.9));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.feature-heading {
+  position: sticky;
+  top: 24px;
+}
+
+.feature-heading .book-kicker {
+  color: var(--cyan);
+}
+
+.feature-heading h2 {
+  margin: 10px 0;
+  color: var(--gold);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.feature-heading p {
+  color: rgba(244, 241, 255, 0.76);
+  line-height: 1.6;
+}
+
+.feature-heading .toggle-achievements {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.achievements-page .achievement-box {
+  max-height: calc(100vh - 360px);
+  min-height: 240px;
+  margin: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  scrollbar-color: rgba(255, 209, 102, 0.5) rgba(16, 11, 31, 0.35);
+  scrollbar-width: thin;
+}
+
+.achievements-page .achievement {
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.clicker-viewport {
+  display: grid !important;
+  place-items: center;
+}
+
+.clicker-page {
+  width: min(520px, 100%);
+}
+
+.clicker-page .clicker-box {
+  margin: 0;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.clicker-page .clicker-button {
+  width: 170px;
+  min-height: 150px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+}
+
+.clicker-page .clicker-box h2 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.clicker-page .clicker-copy {
+  max-width: 38ch;
+  font-size: 0.9rem;
+}
+
+.clicker-page .clicker-stats {
+  justify-content: center;
+  gap: 28px;
+  margin: 20px 0 16px;
+  font-size: 0.9rem;
+}
+
+.clicker-page .clicker-feedback {
+  min-height: 22px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .catalog-viewport {
+    height: min(760px, calc(100vh - 260px));
+  }
+
+  .achievements-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .feature-heading {
+    position: static;
+  }
+}
+
+@media (max-width: 800px) {
+  .catalog-viewport {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .clicker-viewport {
+    min-height: 420px;
+  }
+
+  .achievements-page .achievement-box {
+    max-height: 55vh;
+  }
+}

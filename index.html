@@ -47,12 +47,14 @@
     <main class="layout">
       <section class="panel catalog-panel">
         <div class="panel-heading">
-          <h2 class="panel-title pixel">Forged Goods</h2>
+          <h2 class="panel-title pixel">Guild Hall</h2>
           <nav class="catalog-actions" aria-label="Game sections">
             <span class="tag pixel" id="stockCount">10 shown</span>
             <button type="button" class="tab-btn active pixel" data-view="shop">Shop</button>
             <button type="button" class="tab-btn pixel" data-view="inventory">Inventory</button>
             <button type="button" class="tab-btn pixel" data-view="encyclopedia">Encyclopedia</button>
+            <button type="button" class="tab-btn pixel" data-view="achievements">Achievements</button>
+            <button type="button" class="tab-btn pixel" data-view="clicker">Clicker</button>
             <button type="button" class="reroll-btn pixel" id="rerollBtn">Reroll</button>
           </nav>
         </div>
@@ -110,6 +112,30 @@
             </div>
           </div>
         </div>
+        <div class="catalog-viewport achievements-viewport" id="achievementsView">
+          <section class="achievements-page" aria-labelledby="achievementsTitle">
+            <header class="feature-heading">
+              <span class="book-kicker">Guild milestones</span>
+              <h2 id="achievementsTitle">Achievements</h2>
+              <p>Track every milestone earned on the road to becoming a legend.</p>
+              <button type="button" class="toggle-achievements pixel" id="toggleAchievements" aria-label="Hide achievements">Hide list</button>
+            </header>
+            <div class="achievement-box" id="achievementBox"><div id="achievementList" class="achievement-list"></div></div>
+          </section>
+        </div>
+        <div class="catalog-viewport clicker-viewport" id="clickerView">
+          <section class="clicker-page" aria-labelledby="clickerTitle">
+            <div class="clicker-box">
+              <div class="report-header pixel">Active earnings</div>
+              <h2 id="clickerTitle">Quick forge</h2>
+              <p class="clicker-copy">Tap the rune to forge Byterium. Every 10 taps earns a bonus.</p>
+              <button type="button" class="clicker-button" id="clickerButton" aria-label="Forge Byterium">+1 B</button>
+              <div class="clicker-stats"><span id="clickerClicks">0 taps</span><strong id="clickerRate">+1 B / tap</strong></div>
+              <button type="button" class="clicker-upgrade" id="clickerUpgrade">Upgrade · 50 B</button>
+              <p class="clicker-feedback" id="clickerFeedback" aria-live="polite">Tap to earn your first coin.</p>
+            </div>
+          </section>
+        </div>
       </section>
 
       <aside class="panel sidebar-panel">
@@ -136,29 +162,27 @@
           <button type="button" class="checkout-btn pixel" id="checkoutBtn">Checkout</button>
           <div class="wizard-box"><div class="wizard-head" aria-hidden="true">🧙</div><div class="wizard-text"><h3>Merlin-Byte</h3><p>The ledger is enchanted. Your next reward waits here.</p></div></div>
           <div class="income-box"><div class="report-header pixel">Passive coinflow</div><div class="income-row"><span>Income</span><strong id="passiveIncomeValue">1 / 2s</strong></div></div>
-          <section class="clicker-box" aria-labelledby="clickerTitle">
-            <div class="report-header pixel">Active earnings</div>
-            <h3 id="clickerTitle">Quick forge</h3>
-            <p class="clicker-copy">Tap the rune to forge Byterium. Every 10 taps earns a bonus.</p>
-            <button type="button" class="clicker-button" id="clickerButton" aria-label="Forge Byterium">+1 B</button>
-            <div class="clicker-stats"><span id="clickerClicks">0 taps</span><strong id="clickerRate">+1 B / tap</strong></div>
-            <button type="button" class="clicker-upgrade" id="clickerUpgrade">Upgrade · 50 B</button>
-            <p class="clicker-feedback" id="clickerFeedback" aria-live="polite">Tap to earn your first coin.</p>
-          </section>
           <div class="enemy-box">
             <div class="report-header pixel">Roadside clash</div>
             <div class="enemy-headline"><span>Dice roll</span><strong id="enemyDice">--</strong></div>
             <div class="enemy-metrics"><div><small>Enemy</small><strong id="enemyPower">0</strong></div><div><small>Team</small><strong id="teamPowerEnemy">0</strong></div></div>
             <button type="button" class="battle-btn pixel" id="battleBtn">Roll encounter</button><p id="battleResult" class="battle-result">No battle yet.</p>
           </div>
-          <div class="achievement-header"><div class="report-header pixel">Achievements</div><button type="button" class="toggle-achievements pixel" id="toggleAchievements" aria-label="Hide achievements">Hide</button></div>
-          <div class="achievement-box" id="achievementBox"><div id="achievementList" class="achievement-list"></div></div>
         </div>
       </aside>
     </main>
     <div class="maker-mark">Made by PM</div>
   </div>
   <script src="shopcntrl.js"></script>
+  <script>
+    document.addEventListener('click', event => {
+      const button = event.target.closest('.tab-btn');
+      if (!button) return;
+      document.querySelectorAll('.catalog-viewport').forEach(view => {
+        view.classList.toggle('active', view.id === `${button.dataset.view}View`);
+      });
+    });
+  </script>
   <script src="clicker.js"></script>
 </body>
 </html>
