@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Knights Shop</title>
+  <meta name="theme-color" content="#170f2d" />
+  <title>Knightsshop V1.0.0</title>
   <link rel="stylesheet" href="shopv.css" />
   <link rel="stylesheet" href="encyclopedia.css" />
+  <link rel="stylesheet" href="game-polish.css" />
 </head>
 <body>
   <div class="start-screen" id="startScreen">
@@ -36,23 +38,23 @@
   <div class="shop" id="shopRoot">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark pixel">⚔</div>
-        <div><h1 class="pixel">Knight&apos;s Shop</h1><span class="subtitle pixel">Byterium Forge</span></div>
+        <div class="brand-mark pixel" aria-hidden="true">⚔</div>
+        <div><h1 class="pixel">Knight&apos;s Shop</h1><span class="subtitle pixel">KNIGHTSSHOP · V1.0.0</span></div>
       </div>
-      <div class="wallet pixel" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="walletAmount">420</span><span>Byterium</span></div>
+      <div class="wallet pixel" aria-live="polite" aria-label="Byterium wallet"><span class="coin" aria-hidden="true"></span><span id="walletAmount">420</span><span>Byterium</span></div>
     </header>
 
     <main class="layout">
       <section class="panel catalog-panel">
         <div class="panel-heading">
           <h2 class="panel-title pixel">Forged Goods</h2>
-          <div class="catalog-actions">
+          <nav class="catalog-actions" aria-label="Game sections">
             <span class="tag pixel" id="stockCount">10 shown</span>
             <button type="button" class="tab-btn active pixel" data-view="shop">Shop</button>
             <button type="button" class="tab-btn pixel" data-view="inventory">Inventory</button>
             <button type="button" class="tab-btn pixel" data-view="encyclopedia">Encyclopedia</button>
             <button type="button" class="reroll-btn pixel" id="rerollBtn">Reroll</button>
-          </div>
+          </nav>
         </div>
 
         <div class="catalog-viewport active" id="shopView"><div class="catalog" id="catalog"></div></div>
@@ -130,6 +132,15 @@
           <button type="button" class="checkout-btn pixel" id="checkoutBtn">Checkout</button>
           <div class="wizard-box"><div class="wizard-head" aria-hidden="true">🧙</div><div class="wizard-text"><h3>Merlin-Byte</h3><p>The ledger is enchanted. Your next reward waits here.</p></div></div>
           <div class="income-box"><div class="report-header pixel">Passive coinflow</div><div class="income-row"><span>Income</span><strong id="passiveIncomeValue">1 / 2s</strong></div></div>
+          <section class="clicker-box" aria-labelledby="clickerTitle">
+            <div class="report-header pixel">Active earnings</div>
+            <h3 id="clickerTitle">Quick forge</h3>
+            <p class="clicker-copy">Tap the rune to forge Byterium. Every 10 taps earns a bonus.</p>
+            <button type="button" class="clicker-button" id="clickerButton" aria-label="Forge Byterium">+1 B</button>
+            <div class="clicker-stats"><span id="clickerClicks">0 taps</span><strong id="clickerRate">+1 B / tap</strong></div>
+            <button type="button" class="clicker-upgrade" id="clickerUpgrade">Upgrade · 50 B</button>
+            <p class="clicker-feedback" id="clickerFeedback" aria-live="polite">Tap to earn your first coin.</p>
+          </section>
           <div class="enemy-box">
             <div class="report-header pixel">Roadside clash</div>
             <div class="enemy-headline"><span>Dice roll</span><strong id="enemyDice">--</strong></div>
@@ -144,5 +155,6 @@
     <div class="maker-mark">Made by PM</div>
   </div>
   <script src="shopcntrl.js"></script>
+  <script src="clicker.js"></script>
 </body>
 </html>
