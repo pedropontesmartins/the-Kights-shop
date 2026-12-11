@@ -379,8 +379,8 @@ input:focus-visible {
   background: rgba(255, 255, 255, 0.045);
 }
 
-.clicker-viewport {
-  display: grid !important;
+.clicker-viewport.active {
+  display: grid;
   place-items: center;
 }
 
