@@ -251,15 +251,15 @@
   }
 }
 
-.layout.encyclopedia-open {
+.layout:has(#encyclopediaView.active) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.layout.encyclopedia-open > .sidebar-panel {
+.layout:has(#encyclopediaView.active) > .sidebar-panel {
   display: none;
 }
 
-.layout.encyclopedia-open > .catalog-panel {
+.layout:has(#encyclopediaView.active) > .catalog-panel {
   grid-column: 1 / -1;
 }
 
@@ -424,7 +424,7 @@
 }
 
 @media (max-width: 800px) {
-  .layout.encyclopedia-open {
+  .layout:has(#encyclopediaView.active) {
     grid-template-columns: minmax(0, 1fr);
   }
 
