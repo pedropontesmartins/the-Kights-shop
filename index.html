@@ -48,23 +48,25 @@
       <section class="panel catalog-panel">
         <div class="panel-heading">
           <h2 class="panel-title pixel">Guild Hall</h2>
-          <nav class="catalog-actions" aria-label="Game sections">
+          <nav class="catalog-actions" aria-label="Game controls">
             <span class="tag pixel" id="stockCount">10 shown</span>
-            <button type="button" class="tab-btn active pixel" data-view="shop">Shop</button>
-            <button type="button" class="tab-btn pixel" data-view="inventory">Inventory</button>
-            <button type="button" class="tab-btn pixel" data-view="encyclopedia">Encyclopedia</button>
-            <button type="button" class="tab-btn pixel" data-view="achievements">Achievements</button>
-            <button type="button" class="tab-btn pixel" data-view="clicker">Clicker</button>
+            <div class="view-tabs" role="tablist" aria-label="Game sections">
+              <button type="button" class="tab-btn active pixel" id="shopTab" role="tab" aria-selected="true" aria-controls="shopView" tabindex="0" data-view="shop">Shop</button>
+              <button type="button" class="tab-btn pixel" id="inventoryTab" role="tab" aria-selected="false" aria-controls="inventoryView" tabindex="-1" data-view="inventory">Inventory</button>
+              <button type="button" class="tab-btn pixel" id="encyclopediaTab" role="tab" aria-selected="false" aria-controls="encyclopediaView" tabindex="-1" data-view="encyclopedia">Encyclopedia</button>
+              <button type="button" class="tab-btn pixel" id="achievementsTab" role="tab" aria-selected="false" aria-controls="achievementsView" tabindex="-1" data-view="achievements">Achievements</button>
+              <button type="button" class="tab-btn pixel" id="clickerTab" role="tab" aria-selected="false" aria-controls="clickerView" tabindex="-1" data-view="clicker">Clicker</button>
+            </div>
             <button type="button" class="reroll-btn pixel" id="rerollBtn">Reroll</button>
           </nav>
         </div>
 
-        <div class="catalog-viewport active" id="shopView"><div class="catalog" id="catalog"></div></div>
-        <div class="catalog-viewport" id="inventoryView">
+        <div class="catalog-viewport active" id="shopView" role="tabpanel" aria-labelledby="shopTab" tabindex="0"><div class="catalog" id="catalog"></div></div>
+        <div class="catalog-viewport" id="inventoryView" role="tabpanel" aria-labelledby="inventoryTab" tabindex="0">
           <div class="inventory-header"><span class="pixel">Owned goods</span><strong id="inventoryCount">0</strong></div>
           <div class="inventory-list" id="inventoryList"></div>
         </div>
-        <div class="catalog-viewport" id="encyclopediaView">
+        <div class="catalog-viewport" id="encyclopediaView" role="tabpanel" aria-labelledby="encyclopediaTab" tabindex="0">
           <div class="encyclopedia-book">
             <div class="encyclopedia-pages">
               <header class="encyclopedia-heading">
@@ -112,7 +114,7 @@
             </div>
           </div>
         </div>
-        <div class="catalog-viewport achievements-viewport" id="achievementsView">
+        <div class="catalog-viewport achievements-viewport" id="achievementsView" role="tabpanel" aria-labelledby="achievementsTab" tabindex="0">
           <section class="achievements-page" aria-labelledby="achievementsTitle">
             <header class="feature-heading">
               <span class="book-kicker">Guild milestones</span>
@@ -123,7 +125,7 @@
             <div class="achievement-box" id="achievementBox"><div id="achievementList" class="achievement-list"></div></div>
           </section>
         </div>
-        <div class="catalog-viewport clicker-viewport" id="clickerView">
+        <div class="catalog-viewport clicker-viewport" id="clickerView" role="tabpanel" aria-labelledby="clickerTab" tabindex="0">
           <section class="clicker-page" aria-labelledby="clickerTitle">
             <div class="clicker-box">
               <div class="report-header pixel">Active earnings</div>
@@ -174,15 +176,6 @@
     <div class="maker-mark">Made by PM</div>
   </div>
   <script src="shopcntrl.js"></script>
-  <script>
-    document.addEventListener('click', event => {
-      const button = event.target.closest('.tab-btn');
-      if (!button) return;
-      document.querySelectorAll('.catalog-viewport').forEach(view => {
-        view.classList.toggle('active', view.id === `${button.dataset.view}View`);
-      });
-    });
-  </script>
   <script src="clicker.js"></script>
 </body>
 </html>

@@ -59,6 +59,13 @@ body {
   gap: 9px;
 }
 
+.view-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
 .tab-btn,
 .reroll-btn {
   min-height: 40px;
@@ -453,5 +460,88 @@ input:focus-visible {
 
   .achievements-page .achievement-box {
     max-height: 55vh;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 600px) {
+  body {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .shop {
+    display: flex;
+    height: calc(100vh - clamp(24px, 5vw, 72px));
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar,
+  .panel-heading {
+    flex: 0 0 auto;
+  }
+
+  .layout {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .catalog-panel,
+  .sidebar-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .sidebar-panel .panel-heading {
+    position: static;
+  }
+
+  .catalog-viewport {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+  }
+
+  #encyclopediaView.catalog-viewport {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .encyclopedia-book {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .achievements-viewport,
+  .clicker-viewport {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .achievements-page {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .feature-heading {
+    position: static;
+  }
+
+  .achievements-page .achievement-box {
+    max-height: none;
+    min-height: 0;
+  }
+
+  .cart-panel {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
   }
 }

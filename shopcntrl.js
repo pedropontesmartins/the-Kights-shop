@@ -682,18 +682,18 @@ function rollEncounter() {
 }
 
 function toggleView(target) {
-  const shopView = document.getElementById('shopView');
-  const inventoryView = document.getElementById('inventoryView');
-  const encyclopediaView = document.getElementById('encyclopediaView');
+  const views = document.querySelectorAll('.catalog-viewport');
   const buttons = document.querySelectorAll('.tab-btn');
 
-  shopView.classList.toggle('active', target === 'shop');
-  inventoryView.classList.toggle('active', target === 'inventory');
-  encyclopediaView.classList.toggle('active', target === 'encyclopedia');
+  views.forEach(view => {
+    view.classList.toggle('active', view.id === `${target}View`);
+  });
 
   buttons.forEach(button => {
     const active = button.dataset.view === target;
     button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
   });
 }
 
@@ -825,6 +825,21 @@ document.addEventListener('click', (event) => {
   if (tabButton) {
     toggleView(tabButton.dataset.view);
   }
+});
+
+document.querySelector('.catalog-actions').addEventListener('keydown', event => {
+  const currentButton = event.target.closest('.tab-btn');
+  if (!currentButton) return;
+
+  const buttons = [...document.querySelectorAll('.tab-btn')];
+  const currentIndex = buttons.indexOf(currentButton);
+  const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!direction) return;
+
+  event.preventDefault();
+  const nextButton = buttons[(currentIndex + direction + buttons.length) % buttons.length];
+  toggleView(nextButton.dataset.view);
+  nextButton.focus();
 });
 
 applyCouponBtn.addEventListener('click', applyCoupon);
